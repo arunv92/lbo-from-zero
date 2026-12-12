@@ -4,129 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LBO from zero</title>
-<meta name="claude:search" content="A beginner course on leveraged buyouts that goes step by step from what profit and EBITDA are, through valuation multiples, debt and equity, leverage, MOIC and IRR, paper LBOs, sources and uses, free cash flow, debt tranches and value creation, to a full interactive LBO model and a competition checklist. Each lesson has an interactive widget and checked exercises, with progress saved. Like a private equity training course or LBO modelling primer.">
+<meta name="claude:search" content="A plain, textbook-style beginner course on leveraged buyouts in 18 lessons, starting from what a company and a return are, through borrowing, EBITDA, valuation multiples, leverage, MOIC and IRR, paper LBOs, sources and uses, free cash flow and debt tranches, to a full interactive LBO model and a competition checklist. Each lesson has a small interactive example and marked exercises, with progress saved. Like a private equity primer or finance textbook site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b616b,#9aa1ad);--line:light-dark(#e3e5e9,#262b33);--panel:light-dark(#f5f6f8,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#161616,#ececec);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#2e2e2e);--panel:light-dark(#f7f7f7,#1b1b1b);--blue:var(--ink);--amber:light-dark(#8c8c8c,#8a8a8a);--green:light-dark(#c9c9c9,#4a4a4a);--red:light-dark(#9b2c2c,#d77a7a);--ok:light-dark(#2f6b3a,#7fbf8a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800}
-h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:800}
-h3{font-size:15px;margin:18px 0 8px;font-weight:800}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.serif,h1,h2,.txt,.exq>p{font-family:"Source Serif 4",Georgia,serif}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:600}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:600}
+h3{font-size:15px;margin:18px 0 8px;font-weight:600}
 p{margin:0 0 10px}
-.sub{color:var(--mut);max-width:70ch}
-.top{background:var(--ink);color:var(--bg);border-bottom:10px solid var(--blue)}
-.top .sub{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 24px;margin-top:20px}
-.kpi b{display:block;font-size:clamp(30px,4.5vw,46px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-.kpi span{font-size:14px;opacity:.8}
-.kpi.hi b{color:var(--amber)}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-button.on{background:var(--amber);border-color:var(--amber);color:#111}
-button:focus-visible,input:focus-visible,.q:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.ctl{position:sticky;top:12px}
-@media(max-width:860px){.ctl{position:static}}
+a{color:inherit}
+.note{font-size:13px;color:var(--mut)}
+header{max-width:1180px;margin:0 auto;padding:32px max(4vw,16px) 18px;border-bottom:1px solid var(--ink)}
+header .sub{color:var(--mut);max-width:62ch;margin:0}
+#pt{font-size:14px;color:var(--mut);margin:10px 0 0}
+.layout{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 48px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}}
+#toc{position:sticky;top:0;max-height:100vh;overflow:auto;padding:20px 0}
+@media(max-width:900px){#toc{position:static;max-height:none;border-bottom:1px solid var(--line)}}
+#toc summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(min-width:901px){#toc summary{display:none}}
+#nav h4{font-size:13px;color:var(--mut);font-weight:600;margin:16px 0 4px}
+#nav a{display:flex;gap:8px;text-decoration:none;font-size:14px;padding:5px 0;line-height:1.35;color:var(--mut)}
+#nav a span{flex:none;width:1.6em;font-variant-numeric:tabular-nums}
+#nav a.ok{color:var(--ink)}
+#nav a.ok span::after{content:"✓";font-size:12px;margin-left:2px}
+#nav a.cur{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#nav a:hover{color:var(--ink)}
+main{padding-top:28px}
+.lv{color:var(--mut);margin:0 0 6px;font-size:14px}
+.lt{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 22px}
+.lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+.lg.one{grid-template-columns:minmax(0,680px)}
+@media(max-width:1100px){.lg{grid-template-columns:minmax(0,1fr)}}
+.txt{font-size:18px;line-height:1.6;max-width:66ch}
+.txt p,.txt ol{margin:0 0 14px}
+.txt li{margin-bottom:6px}
+.wd{border:1px solid var(--line);padding:16px 18px;background:var(--panel)}
+.wd h3{margin-top:0;font-size:16px}
+.wd table td{white-space:normal}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:3px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,.q:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
-.c label{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
-.c output{font-variant-numeric:tabular-nums;font-weight:800}
-.c input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--blue)}
-.q{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);color:var(--mut);font-size:13px;font-weight:800;cursor:help;flex:none;background:none;padding:0;min-height:0}
-.ex{background:var(--panel);border-left:6px solid var(--amber);padding:14px 16px;border-radius:0 10px 10px 0;margin-bottom:20px;min-height:96px}
-.ex b{display:block;margin-bottom:4px}
-.ex p{margin:0;font-size:15px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-bottom:28px}
+.c label{font-size:15px;display:flex;align-items:center;gap:6px}
+.c output{font-variant-numeric:tabular-nums;font-weight:600}
+.c input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--ink)}
+.q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--mut);color:var(--mut);font-size:12px;cursor:help;flex:none;font-weight:600}
+.hb{display:grid;gap:6px;margin-top:14px}
+.hr{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.hr div{height:16px}
+.hr i{display:block;height:100%;min-width:2px}
+.hr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hr.b{font-weight:600}
+.big{font-size:19px;font-weight:600;margin:14px 0 4px;line-height:1.3}
+.stk{display:flex;height:48px;overflow:hidden;margin-top:14px;border:1px solid var(--ink)}
+.stk i{font-style:normal;display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;overflow:hidden;color:var(--bg)}
+.exh{font-size:20px;margin:40px 0 12px;font-weight:600;padding-top:16px;border-top:1px solid var(--line)}
+.exq{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin-bottom:22px;max-width:760px}
+.exq.good{border-color:var(--ok)}
+.exq.bad{border-color:var(--red)}
+.exq>p{font-size:17px;margin:0 0 10px}
+.ans,.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{text-align:left;white-space:normal;padding:8px 14px}
+.ans input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--mut);border-radius:3px;background:var(--bg);color:var(--ink);width:11em}
+.fb{margin:10px 0 0!important;font-size:15px}
+.good .fb{color:var(--ok)}
+.bad .fb{color:var(--red)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--ink)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
 td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-thead th{font-size:13px;color:var(--mut);font-weight:600}
-tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+thead th{font-size:13px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--ink)}
+tr.tot td{font-weight:600;border-top:1px solid var(--ink)}
+.tr td{white-space:normal}
 .scroll{overflow-x:auto}
-.warn{background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-weight:600}
+.heat td{text-align:center;padding:9px 4px;min-width:56px}
+.heat td.me{outline:2px solid var(--red);outline-offset:-2px;font-weight:600}
+.heat th{text-align:center;padding:6px 4px;font-size:13px;color:var(--mut)}
+.mhead{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px;margin-top:14px}
+.kpi b{display:block;font-size:clamp(26px,4vw,36px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;font-family:"Source Serif 4",Georgia,serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ctl{position:sticky;top:12px}
+@media(max-width:1000px){.ctl{position:static}}
+.ex{border-left:3px solid var(--ink);padding:8px 14px;margin-bottom:16px;min-height:96px;background:var(--panel)}
+.ex b{display:block;margin-bottom:4px}
+.ex p{margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-bottom:28px}
+.warn{border:1px solid var(--red);color:var(--red);padding:10px 14px;margin-bottom:16px}
 .warn:empty{display:none}
 .bridge{display:grid;gap:8px}
 .br{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:15px}
-.br .t{height:26px;position:relative;background:var(--panel);border-radius:4px}
-.br .t i{position:absolute;top:0;bottom:0;border-radius:4px}
-.br em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.br .t{height:20px;position:relative;background:var(--panel)}
+.br .t i{position:absolute;top:0;bottom:0}
+.br em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 svg{display:block;width:100%}
-.heat td{text-align:center;font-weight:600;padding:9px 4px;min-width:56px}
-.heat td.me{outline:3px solid var(--ink);outline-offset:-3px;font-weight:800}
-.heat th{text-align:center;padding:6px 4px;font-size:13px;color:var(--mut)}
-.note{font-size:13px;color:var(--mut)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
-@media(prefers-reduced-motion:no-preference){.br .t i{transition:left .2s,width .2s}}
-
-.top h1{margin-bottom:4px}
-.prog{height:10px;background:color-mix(in srgb,var(--bg) 20%,transparent);border-radius:5px;margin-top:16px;overflow:hidden;max-width:520px}
-#bar{height:100%;background:var(--amber);width:0}
-#pt{font-size:14px;opacity:.85;margin-top:6px}
-#nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);scroll-snap-type:x proximity;background:var(--panel)}
-#nav a{flex:none;scroll-snap-align:start;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);max-width:15em;line-height:1.25}
-#nav a small{display:block;font-size:13px;color:var(--mut);font-weight:400}
-#nav a.ok{border-color:var(--green)}
-#nav a.ok small::after{content:" ✓";color:var(--green);font-weight:800}
-#nav a.cur{border-color:var(--blue);background:var(--blue);color:#fff}
-#nav a.cur small{color:#dbe6ff}
-#nav a:focus-visible{outline:3px solid var(--amber)}
-.lv{color:var(--blue);font-weight:800;margin:0 0 4px;font-size:15px}
-.lt{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 18px}
-.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-.lg.one{grid-template-columns:minmax(0,760px)}
-@media(max-width:820px){.lg{grid-template-columns:minmax(0,1fr)}}
-.txt{font-size:17px;max-width:70ch}
-.txt p{margin:0 0 14px}
-.wd{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:8px solid var(--blue)}
-.wd h3{margin-top:0;font-size:18px}
-.wd table td{white-space:normal}
-.hb{display:grid;gap:6px;margin-top:14px}
-.hr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
-.hr div{height:20px}
-.hr i{display:block;height:100%;border-radius:3px;min-width:2px}
-.hr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.hr.b{font-weight:800}
-.big{font-size:22px;font-weight:800;margin:14px 0 4px;line-height:1.2}
-.stk{display:flex;height:64px;border-radius:8px;overflow:hidden;margin-top:14px}
-.stk i{font-style:normal;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;overflow:hidden}
-.steps li{margin-bottom:8px}
-.tr td{white-space:normal}
-.exh{font-size:22px;margin:34px 0 10px}
-.exq{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;max-width:820px}
-.exq.good{border-color:var(--green)}
-.exq.bad{border-color:var(--red)}
-.exq p{margin:0 0 10px}
-.ans,.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{text-align:left;border-radius:12px;padding:8px 14px;white-space:normal}
-.ans input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:12em}
-button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.fb{margin:10px 0 0!important;font-weight:600}
-.good .fb{color:var(--green)}
-.bad .fb{color:var(--red)}
-.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
-.mhead{background:var(--ink);color:var(--bg);padding:18px 20px;border-radius:14px;margin-top:8px}
-.mhead .kpi span .q{border-color:currentColor;color:inherit}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border:1px solid var(--mut)}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
 .ck input:checked+span{color:var(--mut);text-decoration:line-through}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
+<header>
 <h1>LBO from zero</h1>
-<p class="sub">From "what is profit?" to a full leveraged buyout model, in 14 short lessons. Every lesson has something to play with and questions that check your answer.</p>
-<div class="prog"><div id="bar"></div></div><p id="pt"></p>
-</div></header>
-<nav id="nav" aria-label="Lessons"></nav>
-<main class="band"><div class="wrap" id="lesson"></div></main>
-<template id="modeltpl"><div class="mhead"><h2 id="headline" style="font-size:30px">LBO model</h2><div class="kpis" id="kpis"></div><div class="presets" id="presets"></div></div><div class="grid" style="margin-top:20px"> <aside class="ctl"> <div class="ex" id="ex" aria-live="polite"><b>How to use this</b><p>Start with the deal sliders, then try pushing leverage up and the exit multiple down. Watch how fast IRR falls apart when you overpay and the multiple contracts.</p></div> <div id="controls"></div> <p class="note" style="margin-top:12px">Starting company: £500m revenue, illustrative numbers. Figures in £m.</p> <p style="margin-top:8px"><button id="reset">Reset to base case</button></p> </aside>  <section> <div class="warn" id="warn"></div> <div class="two"> <div> <h2>Sources and uses <span class="q" tabindex="0" data-k="su">?</span></h2> <div class="scroll"><table id="su"></table></div> </div> <div> <h2>Where the return comes from <span class="q" tabindex="0" data-k="bridge">?</span></h2> <div class="bridge" id="bridge"></div> </div> </div>  <h2>Debt paydown <span class="q" tabindex="0" data-k="paydown">?</span></h2> <svg id="chart" height="260" role="img" aria-label="Debt balances by year"></svg> <div class="legend"><span><i style="background:var(--blue)"></i>Senior debt</span><span><i style="background:var(--amber)"></i>Subordinated debt</span><span><i style="background:var(--green)"></i>Cash</span><span>Label: net debt / EBITDA</span></div>  <h2 style="margin-top:28px">Model by year <span class="q" tabindex="0" data-k="fcf">?</span></h2> <div class="scroll"><table id="sched"></table></div>  <h2 style="margin-top:28px">IRR sensitivity: entry vs exit multiple <span class="q" tabindex="0" data-k="sens">?</span></h2> <div class="scroll"><table class="heat" id="heat"></table></div> <p class="note">Rows are entry multiple, columns are exit multiple. Outlined cell is your current case. Blue clears a 20% hurdle, red misses it.</p> </section> </div></template>
+<p class="sub serif">A short course on leveraged buyouts. It starts with what a company is and ends with a full LBO model. Each lesson has a worked example to play with and a few questions.</p>
+<p id="pt"></p>
+</header>
+<div class="layout">
+<details id="toc"><summary id="sumt">Contents</summary><nav id="nav" aria-label="Lessons"></nav></details>
+<main id="lesson"></main>
+</div>
+<template id="modeltpl"><div class="mhead"><h2 id="headline" style="font-size:28px">LBO model</h2><div class="kpis" id="kpis"></div><div class="presets" id="presets"></div></div><div class="grid" style="margin-top:20px"> <aside class="ctl"> <div class="ex" id="ex" aria-live="polite"><b>How to use this</b><p>Start with the deal sliders, then try pushing leverage up and the exit multiple down. Watch how fast IRR falls apart when you overpay and the multiple contracts.</p></div> <div id="controls"></div> <p class="note" style="margin-top:12px">Starting company: £500m revenue, illustrative numbers. Figures in £m.</p> <p style="margin-top:8px"><button id="reset">Reset to base case</button></p> </aside>  <section> <div class="warn" id="warn"></div> <div class="two"> <div> <h2>Sources and uses <span class="q" tabindex="0" data-k="su">?</span></h2> <div class="scroll"><table id="su"></table></div> </div> <div> <h2>Where the return comes from <span class="q" tabindex="0" data-k="bridge">?</span></h2> <div class="bridge" id="bridge"></div> </div> </div>  <h2>Debt paydown <span class="q" tabindex="0" data-k="paydown">?</span></h2> <svg id="chart" height="260" role="img" aria-label="Debt balances by year"></svg> <div class="legend"><span><i style="background:var(--blue)"></i>Senior debt</span><span><i style="background:var(--amber)"></i>Subordinated debt</span><span><i style="background:var(--green)"></i>Cash</span><span>Label: net debt / EBITDA</span></div>  <h2 style="margin-top:28px">Model by year <span class="q" tabindex="0" data-k="fcf">?</span></h2> <div class="scroll"><table id="sched"></table></div>  <h2 style="margin-top:28px">IRR sensitivity: entry vs exit multiple <span class="q" tabindex="0" data-k="sens">?</span></h2> <div class="scroll"><table class="heat" id="heat"></table></div> <p class="note">Rows are entry multiple, columns are exit multiple. Outlined cell is your current case. Darker means higher IRR. Italic cells miss a 20% hurdle.</p> </section> </div></template>
 <script>
 {
 
@@ -242,7 +242,7 @@ function render(){
   row('Net debt / EBITDA',y=>f1(y?y.lev:(r.sen0+r.sub0)/r.e0)+'x','tot')+'</tbody>';
  drawChart(r);
  const st=1,ents=[-2,-1,0,1,2].map(d=>S.ent+d*st).filter(v=>v>0),exs=[-2,-1,0,1,2].map(d=>S.ex+d*st).filter(v=>v>0);
- const col=i=>{if(!isFinite(i))return 'background:var(--red);color:#fff';const d=Math.max(-1,Math.min(1,(i-.2)/.15));const c=d>=0?'10,92,255':'230,38,31';return 'background:rgba('+c+','+(Math.abs(d)*.85+.08)+');color:'+(Math.abs(d)>.5?'#fff':'inherit')};
+ const col=i=>heat(i);
  $('heat').innerHTML='<thead><tr><th>Entry \\ Exit</th>'+exs.map(x=>'<th>'+f1(x)+'x</th>').join('')+'</tr></thead><tbody>'+ents.map(e=>'<tr><th>'+f1(e)+'x</th>'+exs.map(x=>{const m=model(S,e,x);return '<td class="'+(e===S.ent&&x===S.ex?'me':'')+'" style="'+col(m.irr)+'">'+(m.eq<=0?'n/a':pct(m.irr))+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
  try{localStorage.setItem('lbo-v1',JSON.stringify(S))}catch(e){}
 }
@@ -274,8 +274,12 @@ document.addEventListener('click',e=>{const q=e.target.closest('.q');if(q&&$('ex
 
 
 const L=[
-{lv:'Basics',t:'What a business makes',b:`<p>Every company does the same basic thing: it sells stuff (<b>revenue</b>), pays for things (<b>costs</b>), and whatever is left is <b>profit</b>.</p><p>Private equity firms buy companies for that profit. Everything in an LBO is just a more careful way of asking: how much cash does this business throw off, and what is that worth?</p><p>Play with the lemonade stand. Notice how rent is a <b>fixed cost</b> (same whatever you sell) and lemons are a <b>variable cost</b> (more cups, more lemons).</p>`,w:'lemon',ex:[{q:'You sell 1,000 cups at £2 each. Each cup costs £0.50 to make and rent is £300. What is your profit in £?',a:1200,tol:0,s:'Revenue 1,000 × £2 = £2,000. Variable costs 1,000 × £0.50 = £500. Profit = 2,000 − 500 − 300 = £1,200.'},{q:'If you sell twice as many cups, does profit double?',o:['Yes, exactly double','No, it more than doubles because rent stays the same','No, it halves'],a:1,s:'Fixed costs do not grow, so profit grows faster than sales. That is called operating leverage.'}]},
-{lv:'Basics',t:'EBITDA, the number PE cares about',b:`<p>Real companies have more lines. Read the income statement top to bottom:</p><p><b>Revenue</b> − cost of goods − operating costs = <b>EBITDA</b> (Earnings Before Interest, Tax, Depreciation and Amortisation).</p><p>Then − D&amp;A = <b>EBIT</b>, − interest = profit before tax, − tax = <b>net income</b>.</p><p>Why EBITDA? It shows what the business itself earns before decisions about how it is financed (interest) and taxed, and before non-cash accounting charges (D&amp;A). That makes it comparable across companies, and it is a rough proxy for cash. Lenders and buyers both price off it.</p>`,w:'pl',ex:[{q:'Revenue £200m, cost of goods £90m, operating costs £60m, D&A £10m, interest £8m. What is EBITDA in £m?',a:50,tol:0,s:'200 − 90 − 60 = 50. D&A and interest sit below EBITDA, so ignore them.'},{q:'Why is EBITDA not the same as cash?',o:['It ignores capex, working capital, interest and tax, which are all real cash','It includes depreciation','It is always bigger than revenue'],a:0,s:'EBITDA is before capex, working capital, interest and tax. Free cash flow subtracts those. You will build that in lesson 9.'}]},
+{lv:'Absolute basics',t:'What a company is, and who owns it',b:`<p>A <b>company</b> is a business set up as its own legal thing, separate from the people behind it. Tesco, a local bakery, a software start-up: all companies.</p><p>Companies are owned by <b>shareholders</b>. Ownership is cut into equal slices called <b>shares</b>. Own 100 of a company's 1,000 shares and you own 10% of it, so 10% of its profits are, in effect, yours.</p><p>Why would anyone pay to own a company? Because of the profit it will make in future. Buying a company is really buying a stream of future cash. Everything later in this course is about working out what that stream is worth, and how to buy it cleverly.</p>`,w:'own',ex:[{q:'A company has 1,000 shares. You own 250. What percentage of the company do you own?',a:25,tol:0,u:'%',s:'250 ÷ 1,000 = 0.25 = 25%.'},{q:'The company makes £80,000 profit this year. How much of that is your share, in £?',a:20000,tol:0,s:'25% of £80,000 = £20,000.'},{q:'When you buy a whole company, what are you really paying for?',o:['The office furniture','The profits it will make in future','Its name'],a:1,s:'Buyers pay for future profit and cash. Assets matter, but the price is driven by what the business will earn.'}]},
+{lv:'Absolute basics',t:'What a business makes',b:`<p>Every company does the same basic thing: it sells stuff (<b>revenue</b>), pays for things (<b>costs</b>), and whatever is left is <b>profit</b>.</p><p>Private equity firms buy companies for that profit. Everything in an LBO is just a more careful way of asking: how much cash does this business throw off, and what is that worth?</p><p>Play with the lemonade stand. Notice how rent is a <b>fixed cost</b> (same whatever you sell) and lemons are a <b>variable cost</b> (more cups, more lemons).</p>`,w:'lemon',ex:[{q:'You sell 1,000 cups at £2 each. Each cup costs £0.50 to make and rent is £300. What is your profit in £?',a:1200,tol:0,s:'Revenue 1,000 × £2 = £2,000. Variable costs 1,000 × £0.50 = £500. Profit = 2,000 − 500 − 300 = £1,200.'},{q:'If you sell twice as many cups, does profit double?',o:['Yes, exactly double','No, it more than doubles because rent stays the same','No, it halves'],a:1,s:'Fixed costs do not grow, so profit grows faster than sales. That is called operating leverage.'}]},
+{lv:'Absolute basics',t:'Returns: how much did you make?',b:`<p>A <b>return</b> is how much you made compared with what you put in. Put in £100, get back £120: you made £20, which is a <b>20% return</b>.</p><p>Return % = (money back − money in) ÷ money in.</p><p>You can also say it as a <b>multiple</b>: £120 back on £100 in is <b>1.2x</b> your money. Getting £200 back on £100 is <b>2.0x</b>, or a 100% return. Private equity people talk in multiples all the time, so get used to "2x", "3x".</p><p>Time matters too. 20% in one year is great. 20% spread over ten years is poor, you would have done better in a savings account.</p>`,w:'ret',ex:[{q:'You put in £50 and get back £65. What is your return in %?',a:30,tol:0,u:'%',s:'Profit = 65 − 50 = 15. 15 ÷ 50 = 0.30 = 30%.'},{q:'You put in £200 and get back £500. What multiple is that?',a:2.5,tol:.01,u:'x',s:'500 ÷ 200 = 2.5x.'}]},
+{lv:'Absolute basics',t:'Borrowing and interest',b:`<p>When you borrow money, you pay the lender a fee for using it. That fee is <b>interest</b>, and it is quoted as a yearly percentage called the <b>interest rate</b>.</p><p>Borrow £1,000 at 5% a year and you owe £50 of interest every year, on top of paying back the £1,000 itself (the <b>principal</b>).</p><p>If you pay some of the loan back, next year's interest is smaller, because it is charged on what you still owe. That is exactly how companies in a buyout pay down their debt, and you will see it again in lesson 13.</p>`,w:'loan',ex:[{q:'You borrow £2,000 at 6% a year. How much interest do you pay in the first year, in £?',a:120,tol:0,s:'6% of £2,000 = 0.06 × 2,000 = £120.'},{q:'After year 1 you repay £500 of the loan. What is year 2 interest at the same 6%, in £?',a:90,tol:0,s:'You now owe £1,500. 6% of £1,500 = £90.'}]},
+{lv:'Absolute basics',t:'What private equity actually does',b:`<p>A <b>private equity (PE) firm</b> collects money from big investors like pension funds and university endowments into a <b>fund</b>. It uses that fund to buy whole companies.</p><p>The plan is always the same, in four steps:</p><ol><li><b>Buy</b> a company, using some of the fund's money plus a lot of borrowed money.</li><li><b>Improve</b> it: grow sales, cut waste, buy smaller rivals.</li><li><b>Pay down</b> the borrowed money using the company's own profits.</li><li><b>Sell</b> it, usually 3 to 7 years later, for more than they paid.</li></ol><p>A deal done this way, with lots of borrowed money, is a <b>leveraged buyout</b>, or <b>LBO</b>. "Leverage" just means borrowing. The rest of this course is how to model one and how to argue it is a good deal.</p>`,w:null,ex:[{q:'Put the LBO steps in order. Which comes third?',o:['Sell the company','Pay down the debt using the company\'s profits','Buy the company'],a:1,s:'Buy, improve, pay down debt, sell.'},{q:'In "leveraged buyout", what does leveraged mean?',o:['Using a lot of borrowed money','Buying a company in a hurry','Buying only part of a company'],a:0,s:'Leverage means debt. Using borrowed money is what makes the returns big, and the risk too.'}]},
+{lv:'Basics',t:'EBITDA, the number PE cares about',b:`<p>Real companies have more lines. Read the income statement top to bottom:</p><p><b>Revenue</b> − cost of goods − operating costs = <b>EBITDA</b> (Earnings Before Interest, Tax, Depreciation and Amortisation).</p><p>Then − D&amp;A = <b>EBIT</b>, − interest = profit before tax, − tax = <b>net income</b>.</p><p>Why EBITDA? It shows what the business itself earns before decisions about how it is financed (interest) and taxed, and before non-cash accounting charges (D&amp;A). That makes it comparable across companies, and it is a rough proxy for cash. Lenders and buyers both price off it.</p>`,w:'pl',ex:[{q:'Revenue £200m, cost of goods £90m, operating costs £60m, D&A £10m, interest £8m. What is EBITDA in £m?',a:50,tol:0,s:'200 − 90 − 60 = 50. D&A and interest sit below EBITDA, so ignore them.'},{q:'Why is EBITDA not the same as cash?',o:['It ignores capex, working capital, interest and tax, which are all real cash','It includes depreciation','It is always bigger than revenue'],a:0,s:'EBITDA is before capex, working capital, interest and tax. Free cash flow subtracts those. You will build that in lesson 13.'}]},
 {lv:'Basics',t:'What is a company worth?',b:`<p>The quick way to value a company is a <b>multiple</b>: price ÷ EBITDA. If similar companies sell for 8x EBITDA and yours makes £40m, it is worth about 8 × 40 = £320m.</p><p>That price for the whole business is called <b>Enterprise Value (EV)</b>. Think of it as the price of the whole house, regardless of who lent you the money.</p><p>Multiples are higher for businesses that grow fast, are predictable, or have strong market positions. They are lower for cyclical, risky or shrinking ones.</p>`,w:'ev',ex:[{q:'A company makes £40m EBITDA and similar companies trade at 8.0x. What is its EV in £m?',a:320,tol:0,s:'EV = 8 × 40 = £320m.'},{q:'You paid £900m for a business with £100m EBITDA. What multiple did you pay?',a:9,tol:.01,u:'x',s:'900 ÷ 100 = 9.0x.'}]},
 {lv:'Basics',t:'Debt, equity and the house analogy',b:`<p>Buy a £300k house with a £240k mortgage and you put in £60k of your own cash. The mortgage is <b>debt</b>, your £60k is <b>equity</b>.</p><p>Companies work the same way. <b>Enterprise value</b> is the whole house. <b>Equity value</b> is what belongs to the owners once debt is paid off:</p><p><b>Equity value = EV − debt + cash</b> (debt minus cash is called <b>net debt</b>).</p><p>Debt holders get paid first and get a fixed interest rate. Equity holders get whatever is left, which could be nothing or a fortune. That is why equity is riskier and expects higher returns.</p>`,w:'house',ex:[{q:'EV is £320m. The company has £120m of debt and £20m of cash. What is the equity value in £m?',a:220,tol:0,s:'Net debt = 120 − 20 = 100. Equity = 320 − 100 = £220m.'},{q:'If the house price falls 20%, who loses money first?',o:['The bank','The owner (equity)','Both equally'],a:1,s:'Equity absorbs losses first. £300k → £240k wipes out your entire £60k while the bank is still whole.'}]},
 {lv:'Core idea',t:'Why borrowing boosts returns',b:`<p>This is the whole point of a <b>leveraged</b> buyout. Suppose you buy a company for £100m and sell it for £150m later.</p><p>All cash: you put in £100m, get £150m, that is 1.5x. Now borrow £70m: you put in only £30m, sell for £150m, repay £70m, and take home £80m. That is 2.7x on your money, from the same business.</p><p>The catch: debt costs interest, and if the business does badly the debt is still owed. Leverage magnifies losses too. Slide the debt up, then drag the sale price below the purchase price.</p>`,w:'lev',ex:[{q:'Buy for £100m with £70m of debt. Sell for £130m, with the £70m debt still outstanding. What is your money multiple (equity out ÷ equity in)?',a:2,tol:.01,u:'x',s:'Equity in = 100 − 70 = 30. Equity out = 130 − 70 = 60. 60 ÷ 30 = 2.0x. Without debt it would have been 1.3x.'}]},
@@ -314,17 +318,17 @@ const esc=s=>String(s);
 
 function nav(){
  const done=L.filter((l,i)=>isDone(i)).length;
- $('bar').style.width=(done/L.length*100)+'%';
+ $('sumt').textContent='Contents, '+done+' of '+L.length+' done';
  $('pt').textContent=done+' of '+L.length+' lessons done';
- $('nav').innerHTML=L.map((l,i)=>'<a href="#l'+(i+1)+'" class="'+(i===cur?'cur ':'')+(isDone(i)?'ok':'')+'"><small>'+l.lv+'</small>'+(i+1)+'. '+l.t+'</a>').join('');
- $('nav').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'});
+ $('nav').innerHTML=L.map((l,i)=>(i===0||L[i-1].lv!==l.lv?'<h4>'+l.lv+'</h4>':'')+'<a href="#l'+(i+1)+'" class="'+(i===cur?'cur ':'')+(isDone(i)?'ok':'')+'"><span>'+(i+1)+'</span>'+l.t+'</a>').join('');
+ 
 }
 function isDone(i){const l=L[i];if(!l.ex.length)return !!prog.d['v'+i];return l.ex.every((e,j)=>prog.d[i+'-'+j])}
 
 function go(i){
  cur=Math.max(0,Math.min(L.length-1,i));const l=L[cur];
  prog.d['v'+cur]=1;save();
- $('lesson').innerHTML='<p class="lv">'+l.lv+' · lesson '+(cur+1)+' of '+L.length+'</p><h2 class="lt">'+l.t+'</h2>'+
+ $('lesson').innerHTML='<p class="lv">'+l.lv+', lesson '+(cur+1)+' of '+L.length+'</p><h2 class="lt">'+l.t+'</h2>'+
   (l.w==='model'?'<div class="txt">'+l.b+'</div>'+MODEL:'<div class="lg'+(l.w?'':' one')+'"><div class="txt">'+l.b+'</div>'+(l.w?'<div class="wd" id="wd"></div>':'')+'</div>')+
   (l.ex.length?'<h3 class="exh">Exercises</h3>'+l.ex.map((e,j)=>exHtml(e,j)).join(''):'')+
   '<div class="pn">'+(cur?'<button id="prev">← '+L[cur-1].t+'</button>':'<span></span>')+(cur<L.length-1?'<button id="next" class="pri">'+L[cur+1].t+' →</button>':'')+'</div>';
@@ -349,10 +353,17 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest?.('.ans'))ev.target.closest('.ans').querySelector('.chk').click()});
 
+const heat=i=>{if(!isFinite(i))return '';const a=Math.max(0,Math.min(1,(i+.05)/.4));return 'background:color-mix(in srgb,var(--ink) '+Math.round(a*80)+'%,var(--bg));color:'+(a>.5?'var(--bg)':'var(--ink)')+(i<.2?';font-style:italic':'')};
 const rng=(id,l,min,max,st,v,u)=>'<div class="c"><label for="'+id+'">'+l+'</label><output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+v+'" data-u="'+(u||'')+'"></div>';
 const bars=rows=>{const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));return '<div class="hb">'+rows.map(([l,v,c,b])=>'<div class="hr'+(b?' b':'')+'"><span>'+l+'</span><div><i style="width:'+(Math.abs(v)/mx*100)+'%;background:'+(v<0?'var(--red)':c)+'"></i></div><em>'+(v<0?'−':'')+f0(Math.abs(v))+'</em></div>').join('')+'</div>'};
 function wire(el,ids,draw){const up=()=>{const v={};ids.forEach(i=>{const x=$(i);v[i]=+x.value;$('o'+i).textContent=(x.dataset.u==='£'?'£':'')+(+x.value).toLocaleString('en-GB')+(x.dataset.u&&x.dataset.u!=='£'?x.dataset.u:'')});el.querySelector('.out').innerHTML=draw(v)};el.oninput=up;up()}
 const W={
+ own(el){el.innerHTML='<h3>Your slice of the company</h3>'+rng('ts','Total shares',100,10000,100,1000)+rng('ys','Shares you own',0,10000,50,250)+rng('pf','Company profit this year',0,500000,5000,80000,'£')+'<div class="out"></div>';
+  wire(el,['ts','ys','pf'],v=>{const s=Math.min(v.ys,v.ts)/v.ts;return '<div class="stk"><i style="flex:'+s+';background:var(--ink);color:var(--bg)">You '+pct(s)+'</i><i style="flex:'+(1-s)+';background:var(--line);color:var(--ink)">Everyone else</i></div><p class="big">You own '+pct(s)+', so £'+f0(s*v.pf)+' of this year\'s profit is yours</p>'})},
+ ret(el){el.innerHTML='<h3>Money in, money out</h3>'+rng('mi','Money in',10,1000,10,100,'£')+rng('mo2','Money back',0,3000,10,120,'£')+'<div class="out"></div>';
+  wire(el,['mi','mo2'],v=>{const p=v.mo2-v.mi;return bars([['Money in',v.mi,'var(--ink)'],['Money back',v.mo2,'var(--mut)']])+'<p class="big">'+(p>=0?'Made':'Lost')+' £'+f0(Math.abs(p))+': '+pct(p/v.mi)+' return, '+f1(v.mo2/v.mi)+'x your money</p>'})},
+ loan(el){el.innerHTML='<h3>A simple loan</h3>'+rng('la','Amount borrowed',100,10000,100,1000,'£')+rng('lr','Interest rate',0,20,.5,5,'%')+rng('lp','Repaid each year',0,2000,50,0,'£')+'<div class="out"></div>';
+  wire(el,['la','lr','lp'],v=>{let b=v.la,tot=0;const rows=[];for(let t=1;t<=5;t++){const i=b*v.lr/100;tot+=i;rows.push(['Year '+t+' interest',i,'var(--ink)']);b=Math.max(0,b-v.lp)}return bars(rows)+'<p class="big">Total interest over 5 years: £'+f0(tot)+'</p><p class="note">Still owed after 5 years: £'+f0(b)+'</p>'})},
  lemon(el){el.innerHTML='<h3>Lemonade stand</h3>'+rng('cu','Cups sold',0,3000,50,1000)+rng('pr','Price per cup',.5,5,.25,2,'£')+rng('vc','Cost per cup',.1,2,.05,.5,'£')+rng('rt','Rent',0,1500,50,300,'£')+'<div class="out"></div>';
   wire(el,['cu','pr','vc','rt'],v=>{const r=v.cu*v.pr,c=v.cu*v.vc,p=r-c-v.rt;return bars([['Revenue',r,'var(--blue)'],['Lemons & cups',-c],['Rent',-v.rt],['Profit',p,'var(--green)',1]])+'<p class="big">Profit £'+f0(p)+'</p>'})},
  pl(el){el.innerHTML='<h3>Income statement (£m)</h3>'+rng('rv','Revenue',100,800,10,500)+rng('cg','Cost of goods',0,400,10,250)+rng('ox','Operating costs',0,300,10,150)+rng('dn','D&A',0,60,5,15)+rng('it','Interest',0,80,5,20)+'<div class="out"></div>';
@@ -360,7 +371,7 @@ const W={
  ev(el){el.innerHTML='<h3>Price the company</h3>'+rng('eb','EBITDA (£m)',10,200,5,40)+rng('mu','Multiple',4,16,.5,8,'x')+'<div class="out"></div>';
   wire(el,['eb','mu'],v=>'<p class="big">EV = '+f1(v.mu)+' × £'+v.eb+'m = £'+f0(v.mu*v.eb)+'m</p>'+bars([['EBITDA',v.eb,'var(--amber)'],['Enterprise value',v.mu*v.eb,'var(--blue)',1]]))},
  house(el){el.innerHTML='<h3>House or company, same maths</h3>'+rng('hv','Value (£k)',100,600,10,300)+rng('mo','Debt (£k)',0,500,10,240)+'<div class="out"></div>';
-  wire(el,['hv','mo'],v=>{const eq=v.hv-v.mo;return '<div class="stk"><i style="flex:'+Math.min(v.mo,v.hv)+';background:var(--blue)">Debt £'+Math.min(v.mo,v.hv)+'k</i>'+(eq>0?'<i style="flex:'+eq+';background:var(--green)">Equity £'+eq+'k</i>':'')+'</div><p class="big">'+(eq>0?'Your equity: £'+eq+'k ('+pct(eq/v.hv)+')':'Underwater: you owe £'+(-eq)+'k more than it is worth')+'</p>'})},
+  wire(el,['hv','mo'],v=>{const eq=v.hv-v.mo;return '<div class="stk"><i style="flex:'+Math.min(v.mo,v.hv)+';background:var(--blue)">Debt £'+Math.min(v.mo,v.hv)+'k</i>'+(eq>0?'<i style="flex:'+eq+';background:var(--green);color:var(--ink)">Equity £'+eq+'k</i>':'')+'</div><p class="big">'+(eq>0?'Your equity: £'+eq+'k ('+pct(eq/v.hv)+')':'Underwater: you owe £'+(-eq)+'k more than it is worth')+'</p>'})},
  lev(el){el.innerHTML='<h3>Same business, different debt</h3>'+rng('dp','Debt used (£m of £100m price)',0,90,5,70)+rng('sp','Sale price (£m)',60,200,5,150)+'<div class="out"></div>';
   wire(el,['dp','sp'],v=>{const ei=100-v.dp,eo=Math.max(0,v.sp-v.dp),m=eo/ei,m0=v.sp/100;return bars([['Equity in',ei,'var(--blue)'],['Equity out',eo,'var(--green)']])+'<p class="big">'+f1(m)+'x with debt vs '+f1(m0)+'x all cash</p>'+(eo===0?'<p class="warn">Equity wiped out: the sale does not even cover the debt.</p>':'')})},
  irr(el){el.innerHTML='<h3>MOIC to IRR</h3>'+rng('mm','MOIC',1,5,.1,2.5,'x')+rng('yy','Years held',1,10,1,5,' yrs')+'<div class="out"></div>';
@@ -369,7 +380,7 @@ const W={
   wire(el,['se','sm','sd','sj'],v=>{const ev=v.se*v.sm,fe=ev*.02,u=ev+fe,a=v.se*v.sd,b=v.se*v.sj,q=u-a-b;return '<table><tbody><tr><td>EV</td><td>'+f0(ev)+'</td><td>Senior</td><td>'+f0(a)+'</td></tr><tr><td>Fees 2%</td><td>'+f0(fe)+'</td><td>Sub</td><td>'+f0(b)+'</td></tr><tr><td></td><td></td><td>Equity</td><td>'+fm(q)+'</td></tr><tr class="tot"><td>Uses</td><td>'+f0(u)+'</td><td>Sources</td><td>'+f0(u)+'</td></tr></tbody></table><p class="big">Equity is '+pct(q/u)+' of the deal</p>'})},
  fcf(el){el.innerHTML='<h3>Debt snowball, 5 years (£m)</h3>'+rng('fd','Starting debt',100,700,25,500)+rng('fr','Interest rate',2,14,.5,8,'%')+rng('fe','Year 1 EBITDA',50,200,5,100)+rng('fg','EBITDA growth',-5,15,1,5,'%')+'<div class="out"></div>';
   wire(el,['fd','fr','fe','fg'],v=>{let d=v.fd,e=v.fe;const rows=[['Start',d,'var(--blue)']];for(let t=1;t<=5;t++){const it=d*v.fr/100,tx=Math.max(0,(e*.9-it)*.25),f=e-it-tx-e*.25;d=Math.max(0,d-f);rows.push(['Year '+t,d,'var(--blue)']);e*=1+v.fg/100}return bars(rows)+'<p class="big">Debt falls '+pct(1-d/v.fd)+'</p><p class="note">Capex + working capital assumed at 25% of EBITDA, D&A at 10%.</p>'})},
- sens(el){el.innerHTML='<h3>Paper LBO sensitivity</h3><p class="note">Entry £100m EBITDA at 10x, £500m debt, £250m repaid, exit EBITDA £130m. IRR by exit multiple and exit EBITDA.</p><div class="scroll"><table class="heat">'+'<thead><tr><th>EBITDA \\ Exit</th>'+[8,9,10,11,12].map(x=>'<th>'+x+'.0x</th>').join('')+'</tr></thead><tbody>'+[110,120,130,140,150].map(e=>'<tr><th>£'+e+'m</th>'+[8,9,10,11,12].map(x=>{const q=x*e-250,i=q>0?Math.pow(q/500,.2)-1:-1,d=Math.max(-1,Math.min(1,(i-.2)/.15));return '<td class="'+(e===130&&x===10?'me':'')+'" style="background:rgba('+(d>=0?'10,92,255':'230,38,31')+','+(Math.abs(d)*.85+.08)+');color:'+(Math.abs(d)>.5?'#fff':'inherit')+'">'+pct(i)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'}
+ sens(el){el.innerHTML='<h3>Paper LBO sensitivity</h3><p class="note">Entry £100m EBITDA at 10x, £500m debt, £250m repaid, exit EBITDA £130m. IRR by exit multiple and exit EBITDA.</p><div class="scroll"><table class="heat">'+'<thead><tr><th>EBITDA \\ Exit</th>'+[8,9,10,11,12].map(x=>'<th>'+x+'.0x</th>').join('')+'</tr></thead><tbody>'+[110,120,130,140,150].map(e=>'<tr><th>£'+e+'m</th>'+[8,9,10,11,12].map(x=>{const q=x*e-250,i=q>0?Math.pow(q/500,.2)-1:-1,d=Math.max(-1,Math.min(1,(i-.2)/.15));return '<td class="'+(e===130&&x===10?'me':'')+'" style="'+heat(i)+'">'+pct(i)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'}
 
 };
 
@@ -378,7 +389,8 @@ document.addEventListener('change',e=>{if(e.target.dataset.c!==undefined){prog.c
 const MODEL=document.getElementById('modeltpl').innerHTML;
 const route=()=>{const m=/^#l(\d+)$/.exec(location.hash);go(m?+m[1]-1:(prog.last??0))};
 const _go=go;go=i=>{_go(i);prog.last=cur;save();if(L[cur].ck){$('lesson').querySelector('.lg .txt').insertAdjacentHTML('beforeend',checklist())}};
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();if(innerWidth<=900)$('toc').open=false});
+if(innerWidth>900)$('toc').open=true;
 route();
 
 }
