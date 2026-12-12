@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBO from zero</title>
+<meta name="claude:search" content="A beginner course on leveraged buyouts that goes step by step from what profit and EBITDA are, through valuation multiples, debt and equity, leverage, MOIC and IRR, paper LBOs, sources and uses, free cash flow, debt tranches and value creation, to a full interactive LBO model and a competition checklist. Each lesson has an interactive widget and checked exercises, with progress saved. Like a private equity training course or LBO modelling primer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b616b,#9aa1ad);--line:light-dark(#e3e5e9,#262b33);--panel:light-dark(#f5f6f8,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:800}
+h3{font-size:15px;margin:18px 0 8px;font-weight:800}
+p{margin:0 0 10px}
+.sub{color:var(--mut);max-width:70ch}
+.top{background:var(--ink);color:var(--bg);border-bottom:10px solid var(--blue)}
+.top .sub{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 24px;margin-top:20px}
+.kpi b{display:block;font-size:clamp(30px,4.5vw,46px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;opacity:.8}
+.kpi.hi b{color:var(--amber)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.on{background:var(--amber);border-color:var(--amber);color:#111}
+button:focus-visible,input:focus-visible,.q:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ctl{position:sticky;top:12px}
+@media(max-width:860px){.ctl{position:static}}
+.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.c label{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.c output{font-variant-numeric:tabular-nums;font-weight:800}
+.c input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--blue)}
+.q{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);color:var(--mut);font-size:13px;font-weight:800;cursor:help;flex:none;background:none;padding:0;min-height:0}
+.ex{background:var(--panel);border-left:6px solid var(--amber);padding:14px 16px;border-radius:0 10px 10px 0;margin-bottom:20px;min-height:96px}
+.ex b{display:block;margin-bottom:4px}
+.ex p{margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-bottom:28px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--mut);font-weight:600}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.warn{background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-weight:600}
+.warn:empty{display:none}
+.bridge{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:15px}
+.br .t{height:26px;position:relative;background:var(--panel);border-radius:4px}
+.br .t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.br em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%}
+.heat td{text-align:center;font-weight:600;padding:9px 4px;min-width:56px}
+.heat td.me{outline:3px solid var(--ink);outline-offset:-3px;font-weight:800}
+.heat th{text-align:center;padding:6px 4px;font-size:13px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+@media(prefers-reduced-motion:no-preference){.br .t i{transition:left .2s,width .2s}}
+
+.top h1{margin-bottom:4px}
+.prog{height:10px;background:color-mix(in srgb,var(--bg) 20%,transparent);border-radius:5px;margin-top:16px;overflow:hidden;max-width:520px}
+#bar{height:100%;background:var(--amber);width:0}
+#pt{font-size:14px;opacity:.85;margin-top:6px}
+#nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);scroll-snap-type:x proximity;background:var(--panel)}
+#nav a{flex:none;scroll-snap-align:start;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);max-width:15em;line-height:1.25}
+#nav a small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+#nav a.ok{border-color:var(--green)}
+#nav a.ok small::after{content:" ✓";color:var(--green);font-weight:800}
+#nav a.cur{border-color:var(--blue);background:var(--blue);color:#fff}
+#nav a.cur small{color:#dbe6ff}
+#nav a:focus-visible{outline:3px solid var(--amber)}
+.lv{color:var(--blue);font-weight:800;margin:0 0 4px;font-size:15px}
+.lt{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 18px}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.lg.one{grid-template-columns:minmax(0,760px)}
+@media(max-width:820px){.lg{grid-template-columns:minmax(0,1fr)}}
+.txt{font-size:17px;max-width:70ch}
+.txt p{margin:0 0 14px}
+.wd{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:8px solid var(--blue)}
+.wd h3{margin-top:0;font-size:18px}
+.wd table td{white-space:normal}
+.hb{display:grid;gap:6px;margin-top:14px}
+.hr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.hr div{height:20px}
+.hr i{display:block;height:100%;border-radius:3px;min-width:2px}
+.hr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hr.b{font-weight:800}
+.big{font-size:22px;font-weight:800;margin:14px 0 4px;line-height:1.2}
+.stk{display:flex;height:64px;border-radius:8px;overflow:hidden;margin-top:14px}
+.stk i{font-style:normal;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;overflow:hidden}
+.steps li{margin-bottom:8px}
+.tr td{white-space:normal}
+.exh{font-size:22px;margin:34px 0 10px}
+.exq{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;max-width:820px}
+.exq.good{border-color:var(--green)}
+.exq.bad{border-color:var(--red)}
+.exq p{margin:0 0 10px}
+.ans,.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{text-align:left;border-radius:12px;padding:8px 14px;white-space:normal}
+.ans input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:12em}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.fb{margin:10px 0 0!important;font-weight:600}
+.good .fb{color:var(--green)}
+.bad .fb{color:var(--red)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
+.mhead{background:var(--ink);color:var(--bg);padding:18px 20px;border-radius:14px;margin-top:8px}
+.mhead .kpi span .q{border-color:currentColor;color:inherit}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>LBO from zero</h1>
+<p class="sub">From "what is profit?" to a full leveraged buyout model, in 14 short lessons. Every lesson has something to play with and questions that check your answer.</p>
+<div class="prog"><div id="bar"></div></div><p id="pt"></p>
+</div></header>
+<nav id="nav" aria-label="Lessons"></nav>
+<main class="band"><div class="wrap" id="lesson"></div></main>
+<template id="modeltpl"><div class="mhead"><h2 id="headline" style="font-size:30px">LBO model</h2><div class="kpis" id="kpis"></div><div class="presets" id="presets"></div></div><div class="grid" style="margin-top:20px"> <aside class="ctl"> <div class="ex" id="ex" aria-live="polite"><b>How to use this</b><p>Start with the deal sliders, then try pushing leverage up and the exit multiple down. Watch how fast IRR falls apart when you overpay and the multiple contracts.</p></div> <div id="controls"></div> <p class="note" style="margin-top:12px">Starting company: £500m revenue, illustrative numbers. Figures in £m.</p> <p style="margin-top:8px"><button id="reset">Reset to base case</button></p> </aside>  <section> <div class="warn" id="warn"></div> <div class="two"> <div> <h2>Sources and uses <span class="q" tabindex="0" data-k="su">?</span></h2> <div class="scroll"><table id="su"></table></div> </div> <div> <h2>Where the return comes from <span class="q" tabindex="0" data-k="bridge">?</span></h2> <div class="bridge" id="bridge"></div> </div> </div>  <h2>Debt paydown <span class="q" tabindex="0" data-k="paydown">?</span></h2> <svg id="chart" height="260" role="img" aria-label="Debt balances by year"></svg> <div class="legend"><span><i style="background:var(--blue)"></i>Senior debt</span><span><i style="background:var(--amber)"></i>Subordinated debt</span><span><i style="background:var(--green)"></i>Cash</span><span>Label: net debt / EBITDA</span></div>  <h2 style="margin-top:28px">Model by year <span class="q" tabindex="0" data-k="fcf">?</span></h2> <div class="scroll"><table id="sched"></table></div>  <h2 style="margin-top:28px">IRR sensitivity: entry vs exit multiple <span class="q" tabindex="0" data-k="sens">?</span></h2> <div class="scroll"><table class="heat" id="heat"></table></div> <p class="note">Rows are entry multiple, columns are exit multiple. Outlined cell is your current case. Blue clears a 20% hurdle, red misses it.</p> </section> </div></template>
+<script>
+{
+
+const D={
+ ent:{l:'Entry multiple',u:'x',min:6,max:16,st:.5,v:10,t:'Price paid ÷ LTM EBITDA. Paying 10x on £100m EBITDA = £1bn enterprise value. The single biggest driver of returns: overpaying is very hard to fix later.'},
+ fee:{l:'Transaction fees',u:'%',min:0,max:5,st:.5,v:2,t:'Advisory, financing and legal fees, as % of enterprise value. Paid with equity, so they drag on returns from day one.'},
+ sen:{l:'Senior debt',u:'x',min:0,max:6,st:.25,v:4,t:'Senior (term loan) debt as a multiple of EBITDA. Cheapest debt, first in line if things go wrong, usually amortises and gets swept with spare cash.'},
+ sub:{l:'Subordinated debt',u:'x',min:0,max:3,st:.25,v:1.5,t:'Junior debt (high yield bonds / mezz). Paid after senior, so it costs more. Usually a bullet: nothing repaid until maturity.'},
+ rs:{l:'Senior interest rate',u:'%',min:3,max:14,st:.25,v:7.5,t:'All-in cost of senior debt (base rate + margin). Higher rates eat cash flow that would otherwise pay down debt.'},
+ rj:{l:'Sub debt interest rate',u:'%',min:5,max:18,st:.25,v:11,t:'Coupon on junior debt. Higher than senior because lenders take more risk.'},
+ amo:{l:'Mandatory amortisation',u:'%',min:0,max:10,st:1,v:1,t:'Required yearly senior repayment as % of the original loan, whatever happens. Term Loan B is usually 1%.'},
+ sw:{l:'Cash sweep',u:'%',min:0,max:100,st:5,v:100,t:'Share of leftover free cash flow used to repay senior debt early. Paying down debt shifts value from lenders to equity: deleveraging.'},
+ g:{l:'Revenue growth',u:'%',min:-5,max:20,st:.5,v:6,t:'Annual top line growth. Grows EBITDA, which raises both the exit value and the cash available for paydown.'},
+ m:{l:'Starting EBITDA margin',u:'%',min:5,max:40,st:.5,v:20,t:'EBITDA ÷ revenue at entry. At £500m revenue, 20% gives £100m EBITDA, which the entry price is based on.'},
+ dm:{l:'Margin change per year',u:'pp',min:-2,max:3,st:.25,v:.5,t:'Operational improvement: cost cuts, pricing, mix. Each +1pp on £500m+ revenue is £5m+ EBITDA, worth that times the exit multiple.'},
+ cx:{l:'Capex',u:'% rev',min:0,max:12,st:.5,v:4,t:'Capital spending as % of revenue. Cash out the door that never hits EBITDA, so it reduces free cash flow.'},
+ nwc:{l:'Working capital',u:'% Δrev',min:0,max:30,st:1,v:10,t:'Extra working capital (stock, receivables less payables) tied up per £1 of new revenue. Growth eats cash.'},
+ tx:{l:'Tax rate',u:'%',min:0,max:35,st:1,v:25,t:'Tax on profit after interest. Interest is tax deductible: the debt tax shield is part of why leverage boosts returns.'},
+ ex:{l:'Exit multiple',u:'x',min:6,max:16,st:.5,v:10,t:'EV ÷ EBITDA when you sell. Conservative models assume exit = entry. Multiple expansion feels like free money but you do not control it.'},
+ n:{l:'Hold period',u:'yrs',min:3,max:7,st:1,v:5,t:'Years between buying and selling. Longer holds raise MOIC but IRR is time-weighted, so the same money multiple over more years is a lower IRR.'}
+};
+const groups=[['Deal',['ent','fee']],['Debt',['sen','sub','rs','rj','amo','sw']],['Operations',['g','m','dm','cx','nwc','tx']],['Exit',['ex','n']]];
+const K={
+ irr:['IRR','Internal rate of return: the annual compound return on the equity. With one cheque in and one out, IRR = MOIC^(1/years) − 1. PE funds typically target 20%+.'],
+ moic:['MOIC','Multiple on invested capital: equity out ÷ equity in. 2.5x means every £1 became £2.50, ignoring how long it took.'],
+ eqin:['Equity in','The sponsor\'s cheque: total uses minus all the debt raised. Less equity means each £ of value created is a bigger % return, and more risk.'],
+ eqout:['Equity out','Exit enterprise value minus net debt (debt left less cash). This is what the sponsor walks away with.'],
+ su:['Sources and uses','Uses is what the money is spent on (buying the company plus fees). Sources is where it comes from (each debt layer, then equity plugs the gap). The two must balance.'],
+ bridge:['Value creation bridge','Splits the equity gain into EBITDA growth (valued at the entry multiple), multiple expansion (change in multiple on exit EBITDA), and debt paydown (net debt reduction), less fees. The classic interview question.'],
+ paydown:['Debt paydown','Each year free cash flow pays mandatory amortisation, then the sweep repays senior debt early. Sub debt stays until exit. Falling net debt / EBITDA is the deleveraging story lenders want.'],
+ fcf:['Free cash flow','EBITDA − interest − tax − capex − increase in working capital = cash for debt repayment. Interest is calculated on opening balances to avoid the circular reference you get in Excel.'],
+ sens:['Sensitivity table','Shows IRR across entry and exit multiples, holding everything else fixed. Read across the diagonal: if you exit at what you paid, all return comes from growth and deleveraging.']
+};
+const P={
+ 'Base case':{},
+ '2021 frothy':{ent:14,sen:5,sub:2,rs:5,rj:8,g:10,ex:12,dm:.25},
+ 'Rates bite':{ent:11,sen:4.5,sub:1.5,rs:10,rj:13,g:3,dm:0,ex:9.5},
+ 'Ops turnaround':{ent:7,sen:3,sub:1,m:12,dm:2,g:4,ex:8.5}
+};
+const R0=500;
+let S={};
+const base=()=>{const o={};for(const k in D)o[k]=D[k].v;return o};
+try{S=Object.assign(base(),JSON.parse(localStorage.getItem('lbo-v1')||'{}'))}catch(e){S=base()}
+const $=id=>document.getElementById(id);
+const f1=x=>(Math.round(x*10)/10).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f0=x=>Math.round(x).toLocaleString('en-GB');
+const fm=x=>(x<0?'(':'')+f0(Math.abs(x))+(x<0?')':'');
+const pct=x=>isFinite(x)?f1(x*100)+'%':'n/a';
+const show=k=>{const d=D[k]?[D[k].l,D[k].t]:K[k];if(d)$('ex').innerHTML='<b>'+d[0]+'</b><p>'+d[1]+'</p>'};
+const fmtv=(k,v)=>{const u=D[k].u;return (u==='x'?f1(v)+'x':u==='yrs'?v+' yrs':(Number.isInteger(v)?v:f1(v).replace(/\.0$/,''))+(u==='pp'?'pp':'%'))};
+
+function mountModel(){
+$('controls').innerHTML=groups.map(([g,ks])=>'<h3>'+g+'</h3>'+ks.map(k=>{const d=D[k];return '<div class="c" data-k="'+k+'"><label for="i-'+k+'">'+d.l+' <span class="q" tabindex="0" data-k="'+k+'">?</span></label><output id="o-'+k+'"></output><input type="range" id="i-'+k+'" min="'+d.min+'" max="'+d.max+'" step="'+d.st+'"></div>'}).join('')).join('');
+$('presets').innerHTML=Object.keys(P).map(p=>'<button data-p="'+p+'">'+p+'</button>').join('');
+$('reset').onclick=()=>{S=base();render()};
+chartRO.observe($('chart'));
+render();
+}
+
+function model(s,ent,ex){
+ ent=ent??s.ent;ex=ex??s.ex;
+ const e0=R0*s.m/100,ev=ent*e0,fees=ev*s.fee/100,uses=ev+fees;
+ const sen0=s.sen*e0,sub0=s.sub*e0,eq=uses-sen0-sub0;
+ let rev=R0,sen=sen0,sub=sub0,cash=0;const yrs=[];
+ for(let t=1;t<=s.n;t++){
+  const pr=rev;rev=pr*(1+s.g/100);
+  const mg=Math.max(.01,(s.m+s.dm*t)/100),eb=rev*mg;
+  const int=sen*s.rs/100+sub*s.rj/100;
+  const da=rev*.03,ebt=eb-da-int,tax=Math.max(0,ebt*s.tx/100);
+  const cx=rev*s.cx/100,dnwc=(rev-pr)*s.nwc/100;
+  const fcf=eb-int-tax-cx-dnwc;
+  const mand=Math.min(sen,sen0*s.amo/100);
+  let avail=fcf-mand+cash; let sweep=Math.min(sen-mand,Math.max(0,avail)*s.sw/100);
+  sen=sen-mand-sweep;cash=avail-sweep;
+  yrs.push({t,rev,mg,eb,int,tax,cx,dnwc,fcf,mand,sweep,sen,sub,cash,lev:(sen+sub-cash)/eb});
+ }
+ const L=yrs[yrs.length-1],evx=ex*L.eb,nd=L.sen+L.sub-L.cash,eqx=evx-nd;
+ const moic=eqx/eq,irr=eq>0&&eqx>0?Math.pow(moic,1/s.n)-1:(eq>0?-1:NaN);
+ return{e0,ev,fees,uses,sen0,sub0,eq,yrs,L,evx,nd,eqx,moic,irr,ent,ex};
+}
+
+function render(){
+ for(const k in D){$('i-'+k).value=S[k];$('o-'+k).textContent=fmtv(k,S[k])}
+ const r=model(S);
+ document.querySelectorAll('#presets button').forEach(b=>{const p=Object.assign(base(),P[b.dataset.p]);b.classList.toggle('on',Object.keys(D).every(k=>p[k]==S[k]))});
+ $('headline').textContent=r.eq<=0?'Debt covers the whole price':(isFinite(r.irr)?pct(r.irr)+' IRR, '+f1(r.moic)+'x your money':'This deal wipes out the equity');
+ $('kpis').innerHTML=[['irr',pct(r.irr),r.irr>=.2],['moic',isFinite(r.moic)?f1(r.moic)+'x':'n/a'],['eqin','£'+f0(r.eq)+'m'],['eqout','£'+f0(r.eqx)+'m']].map(([k,v,h])=>'<div class="kpi'+(h?' hi':'')+'" data-k="'+k+'"><span>'+K[k][0]+' <span class="q" tabindex="0" data-k="'+k+'">?</span></span><b>'+v+'</b></div>').join('');
+ const w=[];
+ if(r.eq<=0)w.push('Debt exceeds the purchase price, no lender would do this. Cut leverage.');
+ if(r.yrs.some(y=>y.fcf<0))w.push('Free cash flow goes negative in some years: the company cannot service its debt.');
+ if(r.yrs[0].eb/r.yrs[0].int<2&&r.yrs[0].int>0)w.push('Year 1 interest cover (EBITDA / interest) is '+f1(r.yrs[0].eb/r.yrs[0].int)+'x, below the ~2x lenders usually want.');
+ if(r.eqx<=0)w.push('Exit equity is zero or negative: lenders own the business.');
+ $('warn').textContent=w.join(' ');
+ const tl=S.sen+S.sub;
+ $('su').innerHTML='<thead><tr><th>Uses</th><th>£m</th><th>Sources</th><th>£m</th><th>x EBITDA</th></tr></thead><tbody>'+
+  '<tr><td>Purchase EV</td><td>'+f0(r.ev)+'</td><td>Senior debt</td><td>'+f0(r.sen0)+'</td><td>'+f1(S.sen)+'x</td></tr>'+
+  '<tr><td>Fees</td><td>'+f0(r.fees)+'</td><td>Sub debt</td><td>'+f0(r.sub0)+'</td><td>'+f1(S.sub)+'x</td></tr>'+
+  '<tr><td></td><td></td><td>Sponsor equity</td><td>'+fm(r.eq)+'</td><td>'+f1(r.eq/r.e0)+'x</td></tr>'+
+  '<tr class="tot"><td>Total</td><td>'+f0(r.uses)+'</td><td>Total</td><td>'+f0(r.uses)+'</td><td>'+f1(r.uses/r.e0)+'x</td></tr></tbody>'+
+  '<tfoot><tr><td colspan="5" class="note" style="text-align:left;white-space:normal">Entry EBITDA £'+f0(r.e0)+'m. Total leverage '+f1(tl)+'x, equity is '+pct(r.eq/r.uses)+' of the deal.</td></tr></tfoot>';
+ const parts=[['EBITDA growth',(r.L.eb-r.e0)*r.ent,'var(--green)'],['Multiple change',(r.ex-r.ent)*r.L.eb,'var(--blue)'],['Debt paydown',(r.sen0+r.sub0)-r.nd,'var(--amber)'],['Fees',-r.fees,'var(--red)']];
+ const gain=r.eqx-r.eq,mx=Math.max(1,...parts.map(p=>Math.abs(p[1])),Math.abs(gain));
+ const bar=(v,c)=>{const z=50,wd=Math.abs(v)/mx*50;return '<div class="t"><i style="background:'+c+';left:'+(v<0?z-wd:z)+'%;width:'+wd+'%"></i><i style="left:50%;width:2px;background:var(--mut);border-radius:0"></i></div>'};
+ $('bridge').innerHTML=parts.map(([l,v,c])=>'<div class="br"><span>'+l+'</span>'+bar(v,c)+'<em>'+(v>=0?'+':'−')+f0(Math.abs(v))+'</em></div>').join('')+
+  '<div class="br" style="font-weight:800"><span>Equity gain</span>'+bar(gain,'var(--ink)')+'<em>'+(gain>=0?'+':'−')+f0(Math.abs(gain))+'</em></div>'+
+  '<p class="note">£m. Equity in '+f0(r.eq)+' + gain '+f0(gain)+' = equity out '+f0(r.eqx)+'.</p>';
+ const ys=r.yrs,row=(l,fn,c)=>'<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td>'+(fn(null)??'')+'</td>'+ys.map(y=>'<td>'+fn(y)+'</td>').join('')+'</tr>';
+ $('sched').innerHTML='<thead><tr><th>£m</th><th>Entry</th>'+ys.map(y=>'<th>Year '+y.t+'</th>').join('')+'</tr></thead><tbody>'+
+  row('Revenue',y=>y?f0(y.rev):f0(R0))+row('EBITDA margin',y=>y?pct(y.mg):pct(S.m/100))+row('EBITDA',y=>y?f0(y.eb):f0(r.e0))+
+  row('Interest',y=>y?fm(-y.int):'')+row('Tax',y=>y?fm(-y.tax):'')+row('Capex',y=>y?fm(-y.cx):'')+row('Increase in NWC',y=>y?fm(-y.dnwc):'')+
+  row('Free cash flow',y=>y?fm(y.fcf):'','tot')+row('Mandatory amortisation',y=>y?fm(-y.mand):'')+row('Cash sweep',y=>y?fm(-y.sweep):'')+
+  row('Senior debt',y=>f0(y?y.sen:r.sen0))+row('Sub debt',y=>f0(y?y.sub:r.sub0))+row('Cash',y=>y?f0(y.cash):'0')+
+  row('Net debt / EBITDA',y=>f1(y?y.lev:(r.sen0+r.sub0)/r.e0)+'x','tot')+'</tbody>';
+ drawChart(r);
+ const st=1,ents=[-2,-1,0,1,2].map(d=>S.ent+d*st).filter(v=>v>0),exs=[-2,-1,0,1,2].map(d=>S.ex+d*st).filter(v=>v>0);
+ const col=i=>{if(!isFinite(i))return 'background:var(--red);color:#fff';const d=Math.max(-1,Math.min(1,(i-.2)/.15));const c=d>=0?'10,92,255':'230,38,31';return 'background:rgba('+c+','+(Math.abs(d)*.85+.08)+');color:'+(Math.abs(d)>.5?'#fff':'inherit')};
+ $('heat').innerHTML='<thead><tr><th>Entry \\ Exit</th>'+exs.map(x=>'<th>'+f1(x)+'x</th>').join('')+'</tr></thead><tbody>'+ents.map(e=>'<tr><th>'+f1(e)+'x</th>'+exs.map(x=>{const m=model(S,e,x);return '<td class="'+(e===S.ent&&x===S.ex?'me':'')+'" style="'+col(m.irr)+'">'+(m.eq<=0?'n/a':pct(m.irr))+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
+ try{localStorage.setItem('lbo-v1',JSON.stringify(S))}catch(e){}
+}
+
+let last=null;
+const chartRO=new ResizeObserver(()=>last&&$('chart')&&drawChart(last));
+function drawChart(r){
+ last=r;const svg=$('chart'),W=svg.clientWidth||600,H=260,pl=8,pb=26,pt=26;
+ const pts=[{t:0,sen:r.sen0,sub:r.sub0,cash:0,lev:(r.sen0+r.sub0)/r.e0},...r.yrs];
+ const mx=Math.max(1,...pts.map(p=>p.sen+p.sub+Math.max(0,p.cash)));
+ const bw=(W-pl*2)/pts.length,b=Math.min(64,bw*.62),y=v=>v/mx*(H-pb-pt);
+ const css=getComputedStyle(document.body);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.innerHTML=pts.map((p,i)=>{const x=pl+i*bw+(bw-b)/2,hs=y(p.sen),hj=y(p.sub),hc=y(Math.max(0,p.cash));const base=H-pb;
+  return '<rect x="'+x+'" y="'+(base-hs)+'" width="'+b+'" height="'+hs+'" fill="var(--blue)"/>'+
+  '<rect x="'+x+'" y="'+(base-hs-hj)+'" width="'+b+'" height="'+hj+'" fill="var(--amber)"/>'+
+  '<rect x="'+x+'" y="'+(base-hs-hj-hc)+'" width="'+b+'" height="'+hc+'" fill="var(--green)"/>'+
+  '<text x="'+(x+b/2)+'" y="'+(base-hs-hj-hc-7)+'" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">'+f1(p.lev)+'x</text>'+
+  '<text x="'+(x+b/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="13" fill="var(--mut)">'+(p.t?'Yr '+p.t:'Entry')+'</text>'}).join('')+
+  '<line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--line)"/>';
+}
+
+
+document.addEventListener('input',e=>{const k=e.target.id?.slice(2);if(e.target.id?.startsWith('i-')&&D[k]&&$('controls')){S[k]=+e.target.value;render()}});
+document.addEventListener('focusin',e=>{const k=e.target.closest?.('[data-k]')?.dataset.k;if(k&&$('ex'))show(k)});
+document.addEventListener('pointerover',e=>{const q=e.target.closest?.('.q,.c');if(q&&$('ex'))show(q.dataset.k||q.closest('[data-k]').dataset.k)});
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(q&&$('ex')){show(q.dataset.k);if(innerWidth<860)$('ex').scrollIntoView({block:'nearest'})}
+ const p=e.target.closest('[data-p]');if(p){S=Object.assign(base(),P[p.dataset.p]);render();show('irr')}});
+
+
+const L=[
+{lv:'Basics',t:'What a business makes',b:`<p>Every company does the same basic thing: it sells stuff (<b>revenue</b>), pays for things (<b>costs</b>), and whatever is left is <b>profit</b>.</p><p>Private equity firms buy companies for that profit. Everything in an LBO is just a more careful way of asking: how much cash does this business throw off, and what is that worth?</p><p>Play with the lemonade stand. Notice how rent is a <b>fixed cost</b> (same whatever you sell) and lemons are a <b>variable cost</b> (more cups, more lemons).</p>`,w:'lemon',ex:[{q:'You sell 1,000 cups at £2 each. Each cup costs £0.50 to make and rent is £300. What is your profit in £?',a:1200,tol:0,s:'Revenue 1,000 × £2 = £2,000. Variable costs 1,000 × £0.50 = £500. Profit = 2,000 − 500 − 300 = £1,200.'},{q:'If you sell twice as many cups, does profit double?',o:['Yes, exactly double','No, it more than doubles because rent stays the same','No, it halves'],a:1,s:'Fixed costs do not grow, so profit grows faster than sales. That is called operating leverage.'}]},
+{lv:'Basics',t:'EBITDA, the number PE cares about',b:`<p>Real companies have more lines. Read the income statement top to bottom:</p><p><b>Revenue</b> − cost of goods − operating costs = <b>EBITDA</b> (Earnings Before Interest, Tax, Depreciation and Amortisation).</p><p>Then − D&amp;A = <b>EBIT</b>, − interest = profit before tax, − tax = <b>net income</b>.</p><p>Why EBITDA? It shows what the business itself earns before decisions about how it is financed (interest) and taxed, and before non-cash accounting charges (D&amp;A). That makes it comparable across companies, and it is a rough proxy for cash. Lenders and buyers both price off it.</p>`,w:'pl',ex:[{q:'Revenue £200m, cost of goods £90m, operating costs £60m, D&A £10m, interest £8m. What is EBITDA in £m?',a:50,tol:0,s:'200 − 90 − 60 = 50. D&A and interest sit below EBITDA, so ignore them.'},{q:'Why is EBITDA not the same as cash?',o:['It ignores capex, working capital, interest and tax, which are all real cash','It includes depreciation','It is always bigger than revenue'],a:0,s:'EBITDA is before capex, working capital, interest and tax. Free cash flow subtracts those. You will build that in lesson 9.'}]},
+{lv:'Basics',t:'What is a company worth?',b:`<p>The quick way to value a company is a <b>multiple</b>: price ÷ EBITDA. If similar companies sell for 8x EBITDA and yours makes £40m, it is worth about 8 × 40 = £320m.</p><p>That price for the whole business is called <b>Enterprise Value (EV)</b>. Think of it as the price of the whole house, regardless of who lent you the money.</p><p>Multiples are higher for businesses that grow fast, are predictable, or have strong market positions. They are lower for cyclical, risky or shrinking ones.</p>`,w:'ev',ex:[{q:'A company makes £40m EBITDA and similar companies trade at 8.0x. What is its EV in £m?',a:320,tol:0,s:'EV = 8 × 40 = £320m.'},{q:'You paid £900m for a business with £100m EBITDA. What multiple did you pay?',a:9,tol:.01,u:'x',s:'900 ÷ 100 = 9.0x.'}]},
+{lv:'Basics',t:'Debt, equity and the house analogy',b:`<p>Buy a £300k house with a £240k mortgage and you put in £60k of your own cash. The mortgage is <b>debt</b>, your £60k is <b>equity</b>.</p><p>Companies work the same way. <b>Enterprise value</b> is the whole house. <b>Equity value</b> is what belongs to the owners once debt is paid off:</p><p><b>Equity value = EV − debt + cash</b> (debt minus cash is called <b>net debt</b>).</p><p>Debt holders get paid first and get a fixed interest rate. Equity holders get whatever is left, which could be nothing or a fortune. That is why equity is riskier and expects higher returns.</p>`,w:'house',ex:[{q:'EV is £320m. The company has £120m of debt and £20m of cash. What is the equity value in £m?',a:220,tol:0,s:'Net debt = 120 − 20 = 100. Equity = 320 − 100 = £220m.'},{q:'If the house price falls 20%, who loses money first?',o:['The bank','The owner (equity)','Both equally'],a:1,s:'Equity absorbs losses first. £300k → £240k wipes out your entire £60k while the bank is still whole.'}]},
+{lv:'Core idea',t:'Why borrowing boosts returns',b:`<p>This is the whole point of a <b>leveraged</b> buyout. Suppose you buy a company for £100m and sell it for £150m later.</p><p>All cash: you put in £100m, get £150m, that is 1.5x. Now borrow £70m: you put in only £30m, sell for £150m, repay £70m, and take home £80m. That is 2.7x on your money, from the same business.</p><p>The catch: debt costs interest, and if the business does badly the debt is still owed. Leverage magnifies losses too. Slide the debt up, then drag the sale price below the purchase price.</p>`,w:'lev',ex:[{q:'Buy for £100m with £70m of debt. Sell for £130m, with the £70m debt still outstanding. What is your money multiple (equity out ÷ equity in)?',a:2,tol:.01,u:'x',s:'Equity in = 100 − 70 = 30. Equity out = 130 − 70 = 60. 60 ÷ 30 = 2.0x. Without debt it would have been 1.3x.'}]},
+{lv:'Core idea',t:'MOIC and IRR, how returns are scored',b:`<p><b>MOIC</b> (multiple on invested capital) = money out ÷ money in. Simple, but ignores time.</p><p><b>IRR</b> (internal rate of return) is the yearly compound return. Doubling your money in 3 years is far better than in 10. With one cheque in and one out:</p><p><b>IRR = MOIC<sup>1/years</sup> − 1</b></p><p>Rules of thumb worth memorising for the comp: over 5 years, 2.0x ≈ 15%, 2.5x ≈ 20%, 3.0x ≈ 25%. Over 3 years, 2.0x ≈ 26%. PE funds usually want 20%+ IRR and 2.5x+.</p>`,w:'irr',ex:[{q:'You turn £100m into £250m over 5 years. What is the IRR in %? (one decimal is fine)',a:20.1,tol:.3,u:'%',s:'2.5^(1/5) = 1.201, so IRR ≈ 20.1%.'},{q:'Deal A: 2.0x in 3 years. Deal B: 2.5x in 7 years. Which has the higher IRR?',o:['Deal A','Deal B','Same'],a:0,s:'A: 2^(1/3) − 1 ≈ 26%. B: 2.5^(1/7) − 1 ≈ 14%. Higher MOIC, worse IRR. Time matters.'}]},
+{lv:'Core idea',t:'Your first paper LBO',b:`<p>A <b>paper LBO</b> is an LBO done with a pen in 5 minutes. Interviewers and comp judges love them because they prove you understand the mechanics. Step through it:</p><ol class="steps" id="steps"><li><b>Entry.</b> EBITDA £100m at 10.0x → EV £1,000m.</li><li><b>Financing.</b> Debt 5.0x EBITDA = £500m. Equity = 1,000 − 500 = £500m.</li><li><b>Operations.</b> EBITDA grows to £130m by year 5. Cumulative free cash flow of £250m repays debt → £250m debt left.</li><li><b>Exit.</b> Sell at 10.0x × £130m = £1,300m. Equity = 1,300 − 250 = £1,050m.</li><li><b>Returns.</b> MOIC = 1,050 ÷ 500 = 2.1x. IRR = 2.1<sup>1/5</sup> − 1 ≈ 16%.</li></ol><p><button id="stepbtn">Show next step</button></p>`,w:null,ex:[{q:'Same deal, but you sell at 11.0x instead of 10.0x. What is the new MOIC? (2 decimals)',a:2.36,tol:.02,u:'x',s:'Exit EV = 11 × 130 = 1,430. Equity = 1,430 − 250 = 1,180. MOIC = 1,180 ÷ 500 = 2.36x. One turn of multiple added ~0.26x.'},{q:'Back to 10.0x exit. What if only £150m of debt was repaid (debt left £350m)? MOIC to 1 decimal?',a:1.9,tol:.02,u:'x',s:'Equity = 1,300 − 350 = 950. 950 ÷ 500 = 1.9x.'}]},
+{lv:'Building the model',t:'Sources and uses',b:`<p>The first table in every LBO model. It shows where the money comes from and where it goes. They must balance.</p><p><b>Uses</b>: buying the company (EV), plus fees (advisers, banks, lawyers, usually 2–3% of EV), sometimes cash left on the balance sheet.</p><p><b>Sources</b>: each layer of debt (sized as a multiple of EBITDA), then <b>sponsor equity</b> plugs whatever is left.</p><p>In a spreadsheet the equity line is a formula: total uses − total debt. Never hardcode it.</p>`,w:'su',ex:[{q:'EBITDA £50m, bought at 9.0x, fees 2% of EV. Senior debt 4.0x, sub debt 1.0x. What is the sponsor equity in £m?',a:209,tol:0,s:'EV = 450. Fees = 9. Uses = 459. Debt = 200 + 50 = 250. Equity = 459 − 250 = £209m.'}]},
+{lv:'Building the model',t:'Free cash flow and paying down debt',b:`<p>Each year the business generates cash, and in an LBO almost all of it goes to repaying debt. The build:</p><p>EBITDA<br>− interest (on the debt)<br>− tax (on profit after interest)<br>− capex (new machines, stores, IT)<br>− increase in net working capital (stock, receivables, minus payables)<br>= <b>free cash flow (FCF)</b></p><p>FCF first pays <b>mandatory amortisation</b> (fixed yearly repayments), then a <b>cash sweep</b> uses what is left to repay senior debt early. Less debt means less interest next year, so more cash next year. It snowballs.</p><p>Modelling tip: interest depends on debt, and debt depends on cash flow, which depends on interest. That is a <b>circular reference</b>. Use opening balances or average balances with an iteration switch.</p>`,w:'fcf',ex:[{q:'EBITDA £100m, interest £30m, tax £15m, capex £20m, increase in working capital £5m. What is FCF in £m?',a:30,tol:0,s:'100 − 30 − 15 − 20 − 5 = £30m.'},{q:'Mandatory amortisation is £5m and the sweep is 100%. How much extra senior debt is repaid via the sweep, in £m?',a:25,tol:0,s:'30 − 5 = £25m swept.'}]},
+{lv:'Building the model',t:'Debt tranches and lender maths',b:`<p>Real deals stack several types of debt, cheapest and safest first:</p><div class="scroll"><table class="tr"><thead><tr><th>Tranche</th><th>Typical size</th><th>Cost</th><th>Repayment</th></tr></thead><tbody><tr><td>Revolver (RCF)</td><td>Undrawn backup</td><td>Lowest</td><td>Flexible</td></tr><tr><td>Term Loan A</td><td>1–2x</td><td>Low</td><td>Amortises a lot</td></tr><tr><td>Term Loan B</td><td>2–4x</td><td>Medium</td><td>1% a year + sweep</td></tr><tr><td>High yield / senior notes</td><td>1–2x</td><td>Higher</td><td>Bullet at maturity</td></tr><tr><td>Mezzanine / PIK</td><td>0.5–1x</td><td>Highest</td><td>Interest rolls up</td></tr></tbody></table></div><p><b>PIK</b> (payment in kind) interest is not paid in cash, it is added to the loan, so the balance compounds.</p><p>Lenders check <b>leverage</b> (debt ÷ EBITDA, usually under 6–7x) and <b>interest cover</b> (EBITDA ÷ interest, ideally 2x+). Breaking these limits, called <b>covenants</b>, gives lenders control.</p>`,w:null,ex:[{q:'EBITDA £120m, total interest £40m. What is interest cover?',a:3,tol:.01,u:'x',s:'120 ÷ 40 = 3.0x. Comfortable.'},{q:'£100m PIK note at 10% for 3 years, nothing paid. What is owed at the end, in £m (1 decimal)?',a:133.1,tol:.2,s:'100 × 1.1³ = £133.1m. Compounding hurts.'}]},
+{lv:'Building the model',t:'Where the return comes from',b:`<p>Judges will ask: what actually drives your return? Every LBO gain splits into three pieces:</p><p><b>EBITDA growth</b> = (exit EBITDA − entry EBITDA) × entry multiple<br><b>Multiple expansion</b> = (exit multiple − entry multiple) × exit EBITDA<br><b>Deleveraging</b> = entry net debt − exit net debt</p><p>A strong thesis is driven by EBITDA growth and deleveraging, which you control. A return that only works because of multiple expansion is a red flag: you are betting the market pays more later.</p>`,w:null,ex:[{q:'Entry: EBITDA £100m at 10.0x. Exit: EBITDA £130m at 11.0x. How much value came from multiple expansion, in £m?',a:130,tol:0,s:'(11 − 10) × 130 = £130m. EBITDA growth was 30 × 10 = £300m.'},{q:'Which return driver should a comp team lean on most heavily in the pitch?',o:['Multiple expansion','EBITDA growth from a credible operating plan','Higher fees'],a:1,s:'Show how you grow EBITDA (pricing, new markets, cost savings, bolt-on acquisitions) and how the cash pays down debt. Keep exit multiple at or below entry in the base case.'}]},
+{lv:'Advanced',t:'Cases and sensitivities',b:`<p>No one believes a single number. Winning teams show a range:</p><p><b>Base case</b>: your realistic plan. <b>Upside</b>: things go right (faster growth, more margin). <b>Downside</b>: recession, lost customer, rates up. Show the downside still repays debt and returns money.</p><p><b>Sensitivity tables</b> flex two inputs at once and show IRR in each cell. The classics: entry vs exit multiple, leverage vs exit multiple, growth vs margin. In Excel this is Data → What-If → Data Table.</p><p>The best slide in a comp answers: "What would have to go wrong for us to lose money?"</p>`,w:'sens',ex:[{q:'Exit EBITDA is £130m. If the exit multiple is 1.0x lower than planned, how much less equity do you get, in £m?',a:130,tol:0,s:'Each turn of multiple is worth one year of exit EBITDA: £130m.'}]},
+{lv:'Advanced',t:'The full model',b:`<p>Everything you learnt, in one live model with two debt tranches, mandatory amortisation, a cash sweep, tax, capex and working capital. Try the presets, then break it. Hover or tap any <b>?</b> for a refresher.</p>`,w:'model',ex:[]},
+{lv:'Winning',t:'Winning the competition',b:`<p>The model is half of it. Judges score the thinking. Tick these off before you present:</p>`,w:null,ck:1,ex:[]}
+];
+const CK=[
+['Spreadsheet','One inputs tab, blue font for hardcoded inputs, black for formulas, green for links to other tabs'],
+['Spreadsheet','Tabs flow left to right: Inputs → Operating model → Sources & uses → Debt schedule → Returns → Sensitivities'],
+['Spreadsheet','A case switch (1 base, 2 upside, 3 downside) that drives every assumption via CHOOSE or INDEX'],
+['Spreadsheet','Checks row: sources = uses, balance sheet balances, debt never negative. All show 0 / TRUE'],
+['Spreadsheet','Circularity switch for interest on average balances, with iterative calc on'],
+['Spreadsheet','No numbers typed inside formulas. Every assumption is a labelled cell'],
+['Thesis','Why this company: market position, growth, cash generation, in 3 bullets'],
+['Thesis','Why now, and why a PE owner can make it better than today'],
+['Thesis','Value creation plan with specific, costed levers (pricing, cost out, bolt-ons, new markets)'],
+['Thesis','Returns bridge showing most value from EBITDA growth and deleveraging'],
+['Risks','Top 3–5 risks, each with a mitigant and its impact on IRR'],
+['Risks','Downside case that still services debt; interest cover and leverage over time'],
+['Exit','Credible exit route: trade sale, secondary buyout or IPO, with comparable deals'],
+['Pitch','Recommendation on slide 1: invest or not, at what price, expected IRR and MOIC'],
+['Pitch','Know your paper LBO cold so you can answer "what if" questions without the laptop']
+];
+let prog={};try{prog=JSON.parse(localStorage.getItem('lbo-course')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('lbo-course',JSON.stringify(prog))}catch(e){}};
+prog.d=prog.d||{};prog.c=prog.c||{};
+let cur=0;
+const esc=s=>String(s);
+
+function nav(){
+ const done=L.filter((l,i)=>isDone(i)).length;
+ $('bar').style.width=(done/L.length*100)+'%';
+ $('pt').textContent=done+' of '+L.length+' lessons done';
+ $('nav').innerHTML=L.map((l,i)=>'<a href="#l'+(i+1)+'" class="'+(i===cur?'cur ':'')+(isDone(i)?'ok':'')+'"><small>'+l.lv+'</small>'+(i+1)+'. '+l.t+'</a>').join('');
+ $('nav').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+function isDone(i){const l=L[i];if(!l.ex.length)return !!prog.d['v'+i];return l.ex.every((e,j)=>prog.d[i+'-'+j])}
+
+function go(i){
+ cur=Math.max(0,Math.min(L.length-1,i));const l=L[cur];
+ prog.d['v'+cur]=1;save();
+ $('lesson').innerHTML='<p class="lv">'+l.lv+' · lesson '+(cur+1)+' of '+L.length+'</p><h2 class="lt">'+l.t+'</h2>'+
+  (l.w==='model'?'<div class="txt">'+l.b+'</div>'+MODEL:'<div class="lg'+(l.w?'':' one')+'"><div class="txt">'+l.b+'</div>'+(l.w?'<div class="wd" id="wd"></div>':'')+'</div>')+
+  (l.ex.length?'<h3 class="exh">Exercises</h3>'+l.ex.map((e,j)=>exHtml(e,j)).join(''):'')+
+  '<div class="pn">'+(cur?'<button id="prev">← '+L[cur-1].t+'</button>':'<span></span>')+(cur<L.length-1?'<button id="next" class="pri">'+L[cur+1].t+' →</button>':'')+'</div>';
+ if(W[l.w])W[l.w]($('wd'));
+ if(l.w==='model')mountModel();
+ if($('stepbtn')){let n=1;const li=[...document.querySelectorAll('#steps li')];const up=()=>{li.forEach((x,k)=>x.hidden=k>=n);$('stepbtn').hidden=n>=li.length};up();$('stepbtn').onclick=()=>{n++;up()}}
+ $('prev')&&($('prev').onclick=()=>location.hash='l'+cur);
+ $('next')&&($('next').onclick=()=>location.hash='l'+(cur+2));
+ nav();window.scrollTo({top:0});
+}
+function exHtml(e,j){const id=cur+'-'+j,ok=prog.d[id];
+ return '<div class="exq'+(ok?' good':'')+'" data-e="'+j+'"><p><b>Q'+(j+1)+'.</b> '+e.q+'</p>'+
+ (e.o?'<div class="opts">'+e.o.map((o,k)=>'<button data-o="'+k+'">'+o+'</button>').join('')+'</div>':'<div class="ans"><input id="a-'+id+'" inputmode="decimal" autocomplete="off" placeholder="Your answer'+(e.u?' ('+e.u+')':'')+'"><button class="chk pri">Check</button><button class="sol">Show working</button></div>')+
+ '<p class="fb" aria-live="polite">'+(ok?'✓ Correct. '+e.s:'')+'</p></div>'}
+document.addEventListener('click',ev=>{
+ const box=ev.target.closest('.exq');if(!box)return;const j=+box.dataset.e,e=L[cur].ex[j],id=cur+'-'+j,fb=box.querySelector('.fb');
+ const win=()=>{prog.d[id]=1;save();box.classList.add('good');box.classList.remove('bad');fb.textContent='✓ Correct. '+e.s;nav()};
+ const lose=m=>{box.classList.add('bad');fb.textContent=m};
+ if(ev.target.dataset.o!==undefined){+ev.target.dataset.o===e.a?win():lose('Not quite. Have another go, or think about: '+e.s.split('.')[0]+'.')}
+ if(ev.target.classList.contains('chk')){const v=parseFloat(box.querySelector('input').value.replace(/[£,%x\s]/g,''));if(!isFinite(v))return lose('Type a number first.');Math.abs(v-e.a)<=Math.max(e.tol,1e-9)?win():lose('Not quite. Try again, or press Show working.')}
+ if(ev.target.classList.contains('sol')){box.classList.remove('bad');fb.textContent='Working: '+e.s}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest?.('.ans'))ev.target.closest('.ans').querySelector('.chk').click()});
+
+const rng=(id,l,min,max,st,v,u)=>'<div class="c"><label for="'+id+'">'+l+'</label><output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+v+'" data-u="'+(u||'')+'"></div>';
+const bars=rows=>{const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));return '<div class="hb">'+rows.map(([l,v,c,b])=>'<div class="hr'+(b?' b':'')+'"><span>'+l+'</span><div><i style="width:'+(Math.abs(v)/mx*100)+'%;background:'+(v<0?'var(--red)':c)+'"></i></div><em>'+(v<0?'−':'')+f0(Math.abs(v))+'</em></div>').join('')+'</div>'};
+function wire(el,ids,draw){const up=()=>{const v={};ids.forEach(i=>{const x=$(i);v[i]=+x.value;$('o'+i).textContent=(x.dataset.u==='£'?'£':'')+(+x.value).toLocaleString('en-GB')+(x.dataset.u&&x.dataset.u!=='£'?x.dataset.u:'')});el.querySelector('.out').innerHTML=draw(v)};el.oninput=up;up()}
+const W={
+ lemon(el){el.innerHTML='<h3>Lemonade stand</h3>'+rng('cu','Cups sold',0,3000,50,1000)+rng('pr','Price per cup',.5,5,.25,2,'£')+rng('vc','Cost per cup',.1,2,.05,.5,'£')+rng('rt','Rent',0,1500,50,300,'£')+'<div class="out"></div>';
+  wire(el,['cu','pr','vc','rt'],v=>{const r=v.cu*v.pr,c=v.cu*v.vc,p=r-c-v.rt;return bars([['Revenue',r,'var(--blue)'],['Lemons & cups',-c],['Rent',-v.rt],['Profit',p,'var(--green)',1]])+'<p class="big">Profit £'+f0(p)+'</p>'})},
+ pl(el){el.innerHTML='<h3>Income statement (£m)</h3>'+rng('rv','Revenue',100,800,10,500)+rng('cg','Cost of goods',0,400,10,250)+rng('ox','Operating costs',0,300,10,150)+rng('dn','D&A',0,60,5,15)+rng('it','Interest',0,80,5,20)+'<div class="out"></div>';
+  wire(el,['rv','cg','ox','dn','it'],v=>{const e=v.rv-v.cg-v.ox,eb=e-v.dn,pbt=eb-v.it,t=Math.max(0,pbt*.25),ni=pbt-t;return bars([['Revenue',v.rv,'var(--blue)'],['Cost of goods',-v.cg],['Operating costs',-v.ox],['EBITDA',e,'var(--amber)',1],['D&A',-v.dn],['EBIT',eb,'var(--blue)',1],['Interest',-v.it],['Tax at 25%',-t],['Net income',ni,'var(--green)',1]])+'<p class="big">EBITDA £'+f0(e)+'m, margin '+pct(e/v.rv)+'</p>'})},
+ ev(el){el.innerHTML='<h3>Price the company</h3>'+rng('eb','EBITDA (£m)',10,200,5,40)+rng('mu','Multiple',4,16,.5,8,'x')+'<div class="out"></div>';
+  wire(el,['eb','mu'],v=>'<p class="big">EV = '+f1(v.mu)+' × £'+v.eb+'m = £'+f0(v.mu*v.eb)+'m</p>'+bars([['EBITDA',v.eb,'var(--amber)'],['Enterprise value',v.mu*v.eb,'var(--blue)',1]]))},
+ house(el){el.innerHTML='<h3>House or company, same maths</h3>'+rng('hv','Value (£k)',100,600,10,300)+rng('mo','Debt (£k)',0,500,10,240)+'<div class="out"></div>';
+  wire(el,['hv','mo'],v=>{const eq=v.hv-v.mo;return '<div class="stk"><i style="flex:'+Math.min(v.mo,v.hv)+';background:var(--blue)">Debt £'+Math.min(v.mo,v.hv)+'k</i>'+(eq>0?'<i style="flex:'+eq+';background:var(--green)">Equity £'+eq+'k</i>':'')+'</div><p class="big">'+(eq>0?'Your equity: £'+eq+'k ('+pct(eq/v.hv)+')':'Underwater: you owe £'+(-eq)+'k more than it is worth')+'</p>'})},
+ lev(el){el.innerHTML='<h3>Same business, different debt</h3>'+rng('dp','Debt used (£m of £100m price)',0,90,5,70)+rng('sp','Sale price (£m)',60,200,5,150)+'<div class="out"></div>';
+  wire(el,['dp','sp'],v=>{const ei=100-v.dp,eo=Math.max(0,v.sp-v.dp),m=eo/ei,m0=v.sp/100;return bars([['Equity in',ei,'var(--blue)'],['Equity out',eo,'var(--green)']])+'<p class="big">'+f1(m)+'x with debt vs '+f1(m0)+'x all cash</p>'+(eo===0?'<p class="warn">Equity wiped out: the sale does not even cover the debt.</p>':'')})},
+ irr(el){el.innerHTML='<h3>MOIC to IRR</h3>'+rng('mm','MOIC',1,5,.1,2.5,'x')+rng('yy','Years held',1,10,1,5,' yrs')+'<div class="out"></div>';
+  wire(el,['mm','yy'],v=>{const i=Math.pow(v.mm,1/v.yy)-1;return '<p class="big">'+pct(i)+' IRR</p>'+bars(Array.from({length:v.yy+1},(_,k)=>['Year '+k,100*Math.pow(1+i,k),'var(--blue)']))+'<p class="note">£100 compounding at the IRR.</p>'})},
+ su(el){el.innerHTML='<h3>Build the table (£m)</h3>'+rng('se','EBITDA',20,150,5,50)+rng('sm','Entry multiple',5,14,.5,9,'x')+rng('sd','Senior debt (x EBITDA)',0,6,.25,4,'x')+rng('sj','Sub debt (x EBITDA)',0,3,.25,1,'x')+'<div class="out"></div>';
+  wire(el,['se','sm','sd','sj'],v=>{const ev=v.se*v.sm,fe=ev*.02,u=ev+fe,a=v.se*v.sd,b=v.se*v.sj,q=u-a-b;return '<table><tbody><tr><td>EV</td><td>'+f0(ev)+'</td><td>Senior</td><td>'+f0(a)+'</td></tr><tr><td>Fees 2%</td><td>'+f0(fe)+'</td><td>Sub</td><td>'+f0(b)+'</td></tr><tr><td></td><td></td><td>Equity</td><td>'+fm(q)+'</td></tr><tr class="tot"><td>Uses</td><td>'+f0(u)+'</td><td>Sources</td><td>'+f0(u)+'</td></tr></tbody></table><p class="big">Equity is '+pct(q/u)+' of the deal</p>'})},
+ fcf(el){el.innerHTML='<h3>Debt snowball, 5 years (£m)</h3>'+rng('fd','Starting debt',100,700,25,500)+rng('fr','Interest rate',2,14,.5,8,'%')+rng('fe','Year 1 EBITDA',50,200,5,100)+rng('fg','EBITDA growth',-5,15,1,5,'%')+'<div class="out"></div>';
+  wire(el,['fd','fr','fe','fg'],v=>{let d=v.fd,e=v.fe;const rows=[['Start',d,'var(--blue)']];for(let t=1;t<=5;t++){const it=d*v.fr/100,tx=Math.max(0,(e*.9-it)*.25),f=e-it-tx-e*.25;d=Math.max(0,d-f);rows.push(['Year '+t,d,'var(--blue)']);e*=1+v.fg/100}return bars(rows)+'<p class="big">Debt falls '+pct(1-d/v.fd)+'</p><p class="note">Capex + working capital assumed at 25% of EBITDA, D&A at 10%.</p>'})},
+ sens(el){el.innerHTML='<h3>Paper LBO sensitivity</h3><p class="note">Entry £100m EBITDA at 10x, £500m debt, £250m repaid, exit EBITDA £130m. IRR by exit multiple and exit EBITDA.</p><div class="scroll"><table class="heat">'+'<thead><tr><th>EBITDA \\ Exit</th>'+[8,9,10,11,12].map(x=>'<th>'+x+'.0x</th>').join('')+'</tr></thead><tbody>'+[110,120,130,140,150].map(e=>'<tr><th>£'+e+'m</th>'+[8,9,10,11,12].map(x=>{const q=x*e-250,i=q>0?Math.pow(q/500,.2)-1:-1,d=Math.max(-1,Math.min(1,(i-.2)/.15));return '<td class="'+(e===130&&x===10?'me':'')+'" style="background:rgba('+(d>=0?'10,92,255':'230,38,31')+','+(Math.abs(d)*.85+.08)+');color:'+(Math.abs(d)>.5?'#fff':'inherit')+'">'+pct(i)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'}
+
+};
+
+function checklist(){return '<div class="cl">'+[...new Set(CK.map(c=>c[0]))].map(g=>'<h3>'+g+'</h3>'+CK.map((c,i)=>c[0]===g?'<label class="ck"><input type="checkbox" data-c="'+i+'"'+(prog.c[i]?' checked':'')+'><span>'+c[1]+'</span></label>':'').join('')).join('')+'</div><p class="note">Your ticks are saved in this browser.</p>'}
+document.addEventListener('change',e=>{if(e.target.dataset.c!==undefined){prog.c[e.target.dataset.c]=e.target.checked;save()}});
+const MODEL=document.getElementById('modeltpl').innerHTML;
+const route=()=>{const m=/^#l(\d+)$/.exec(location.hash);go(m?+m[1]-1:(prog.last??0))};
+const _go=go;go=i=>{_go(i);prog.last=cur;save();if(L[cur].ck){$('lesson').querySelector('.lg .txt').insertAdjacentHTML('beforeend',checklist())}};
+addEventListener('hashchange',route);
+route();
+
+}
+</script>
+</body>
+</html>
